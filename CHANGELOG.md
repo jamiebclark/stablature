@@ -1,3 +1,11 @@
+## [1.14.1](https://github.com/jamiebclark/stablature/compare/v1.14.0...v1.14.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* four small defects from the browser checks ([#26](https://github.com/jamiebclark/stablature/issues/26)) ([c77f07f](https://github.com/jamiebclark/stablature/commit/c77f07f4237c8c553f5e1a1758c747cd0bcd2dc1))
+* queue the click 1.5 s ahead so a big redraw cannot stop it ([#27](https://github.com/jamiebclark/stablature/issues/27)) ([cf55dae](https://github.com/jamiebclark/stablature/commit/cf55dae7c829de3e96b7e24beeec8c9fc8834da7))
+
 # [1.14.0](https://github.com/jamiebclark/stablature/compare/v1.13.0...v1.14.0) (2026-11-16)
 
 
