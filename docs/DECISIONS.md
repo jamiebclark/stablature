@@ -825,7 +825,7 @@ Recorded on the unedited tree (spec 011 T001). `npm test`: 164 files, 6395 tests
 Plan deviations from the spec:
 
 - **A transition that starts a part connects across the loop seam, so round 1 can differ from later rounds.** Deviation 1, worth the owner's eye.
-- **"Loop is read at the run's end" means "when the end is queued"**, up to `LOOKAHEAD_S` (0.75 s) before it sounds.
+- **"Loop is read at the run's end" means "when the end is queued"**, up to `LOOKAHEAD_S` (0.75 s then; 1.5 s since "Click lookahead" below) before it sounds.
 - **With Click off, the beat box still pulses.** Off clicks are not sounded but stay on the display.
 - **The release at the end, and at Stop, is a 5 ms-time-constant fade.**
 
@@ -979,3 +979,18 @@ The firefox failure of `usability-staves.spec.ts` "a chord longer than a line" t
 ## 013 — merged after CI remediation without a fifth review
 
 Review round 4 was clean. PR #24's CI then failed on Linux desktop. The supervisor fixed T049 (name editor rule moved into `globals.css`), T050 (the variant line counts in `--own-head`) and T051 (`useScreenKeys` ref race), each verified in the Linux replica and on Windows (see tasks.md Phase 10). These changes went to CI without another review round; CI on the PR is their gate.
+
+## Click lookahead: 0.75 s to 1.5 s (2026-12-10)
+
+`e2e/click-timing.spec.ts` "INV-022 500 rows landing mid-run" was flaky in CI and on `main`. Profiled in the Linux replica, the
+4008 columns that land mid-run lay out in one task of 610–930 ms, and the click, queueing only 0.75 s ahead, found a beat already
+past and stopped with "could not keep time" (2 of 12 runs; `main` before spec 013 passed 13 of 24). Jamie chose to lengthen the
+lookahead rather than accept the stop in the test or make the redraw cheaper. At 1.5 s the click rides out such a stall.
+
+The cost: anything decided at queue time lands up to 1.5 s later instead of 0.75 s. That covers a tempo or speed change mid-run (the
+already-queued clicks and notes keep their times), an edit arriving mid-run, and Loop, which is read when the end is queued. Stop is
+unchanged and immediate: it closes the clock, and with it everything queued.
+
+Checked in the Linux replica after the change: the 500-row test passed 24 of 24 (one worker, no retries; 10 of 12 before), and every
+`click-*`, `play-*`, `rhythm-*` and `tempo-*` spec passed on desktop and mobile (413). `engine-golden.json` was re-recorded: every old
+call kept its time and `due()` was unchanged; only clicks queued in the window's last 0.75 s were added.

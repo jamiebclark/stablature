@@ -3,7 +3,8 @@ import { TICKS_PER_BEAT } from "./durations";
 import type { PlayMark, Voice } from "@/lib/playback/types";
 import type { ClickLevel, ClickPhase, StreamClick } from "./notation";
 
-export const LOOKAHEAD_S = 0.75;
+// 1.5 s rides out a big redraw on a slow machine (4008 columns landing mid-run lay out in up to ~0.95 s). See DECISIONS "Click lookahead".
+export const LOOKAHEAD_S = 1.5;
 export const TOP_UP_MS = 25;
 export const START_LEAD_S = 0.05;
 export const AUDIO_START_TIMEOUT_MS = 1000;

@@ -1,6 +1,8 @@
 /**
  * INV-001 oracle: what the engine hands its clock, and what `due()` shows, for three click streams at three
- * tempos, recorded on the tree before spec 011 touched the engine. Without RECORD_GOLDEN it compares to the JSON.
+ * tempos, recorded on the tree before spec 011 touched the engine. Re-recorded once when `LOOKAHEAD_S` went from 0.75 s to
+ * 1.5 s (DECISIONS "Click lookahead"): every old call kept its time and `due()` was unchanged; only the clicks queued in
+ * the last 0.75 s of the window were added. Without RECORD_GOLDEN it compares to the JSON.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
