@@ -6,7 +6,7 @@
 
 | Name | Value | Why |
 |---|---|---|
-| `LOOKAHEAD_S` | 0.75 | Covers a 200 ms stall with margin (research R2) |
+| `LOOKAHEAD_S` | 1.5 | Covers a 200 ms stall with margin (research R2), and a big redraw on a slow machine (raised from 0.75 s on 2026-12-10; `docs/DECISIONS.md` "Click lookahead") |
 | `TOP_UP_MS` | 25 | How often the queue is looked at |
 | `START_LEAD_S` | 0.05 | Time from the clock being ready to the first click |
 | `AUDIO_START_TIMEOUT_MS` | 1000 | How long `resume()` gets before the run goes silent |
